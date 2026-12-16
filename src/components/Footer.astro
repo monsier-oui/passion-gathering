@@ -11,7 +11,12 @@ const { class: className } = Astro.props
 ---
 
 <footer class={twMerge('grid place-items-center gap-y-8', className)}>
-  <Image src={logo} alt={config.siteMetadata.name} class="max-w-40" />
+  <Image
+    src={logo}
+    format="svg"
+    alt={config.siteMetadata.name}
+    class="max-w-40"
+  />
   <Share title={config.siteMetadata.name} url={Astro.site?.origin ?? ''}>
     <Fragment slot="label">シェアする</Fragment>
   </Share>

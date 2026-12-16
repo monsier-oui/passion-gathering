@@ -75,24 +75,21 @@ const seoProps: SEOProps = {
       <slot name="first-view" />
     </div>
     <div class="@container mx-auto max-w-screen-2xl overflow-x-clip">
-      <div
-        class="max-grail:mt-10 grail:grid-cols-[1fr_var(--spacing-main)_1fr] relative grid grid-flow-dense items-start gap-y-10">
-        <LogoElement
-          class="grail:sticky grail:top-0 grail:translate-y-[calc(50vh-50%)] grail:p-[3cqi]">
+      <div class="max-grail:mt-10 grail:grid-cols-[1fr_var(--spacing-main)_1fr] relative grid grid-flow-dense items-start gap-y-10">
+        <LogoElement class="grail:sticky grail:top-0 grail:translate-y-[calc(50vh-50%)] grail:p-[3cqi]">
           <a href="/">
             <Image
               src={logo}
+              format="svg"
               alt={config.siteMetadata.name}
               class="mx-auto w-3xs"
             />
           </a>
         </LogoElement>
-        <div
-          class="grail:sticky grail:top-0 grail:-col-end-1 grail:translate-y-[calc(50vh-50%)] max-grail:z-10">
+        <div class="grail:sticky grail:top-0 grail:-col-end-1 grail:translate-y-[calc(50vh-50%)] max-grail:z-10">
           <Nav />
         </div>
-        <main
-          class="min-h-screen bg-white px-[clamp(--spacing(5),3cqi,--spacing(10))] py-10">
+        <main class="min-h-screen bg-white px-[clamp(--spacing(5),3cqi,--spacing(10))] py-10">
           <slot />
         </main>
         <Footer class="grail:col-start-2" />

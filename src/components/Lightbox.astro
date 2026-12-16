@@ -20,7 +20,11 @@ if (image.format !== 'svg') {
 ---
 
 <a href={href} data-lightbox={group}>
-  <Image src={image} alt={alt ?? ''} format="webp" />
+  <Image
+    src={image}
+    alt={alt ?? ''}
+    format={image.format === 'svg' ? 'svg' : 'webp'}
+  />
 </a>
 
 <script>
