@@ -4,26 +4,26 @@ import { Image } from 'astro:assets'
 import Button from '@/components/Button.astro'
 import CTA from '@/components/CTA.astro'
 import Hero from '@/components/Hero.astro'
-import NewsList from '@/components/NewsList.astro'
 import { config } from '@/config'
 import Layout from '@/layouts/Layout.astro'
-import { getNewsPosts } from '@/libs/posts'
-
-const latestNews = (await getNewsPosts()).slice(0, 3)
 ---
 
 <Layout>
   <Hero slot="first-view" />
 
-  {latestNews.length > 0 && (
-    <section>
-      <h2 class="sr-only">お知らせ</h2>
-      <NewsList posts={latestNews} />
-      <Button href="/news/" class="mt-4">
-        もっと見る
-      </Button>
-    </section>
-  )}
+  <section>
+    <h2 class="sr-only">お知らせ</h2>
+    <iframe
+      src="https://side.misskey.productions/embed/user-timeline/akdz2jnxf1?maxHeight=700&colorMode=light"
+      data-misskey-embed-id="v1_aut3l2tsq9"
+      loading="lazy"
+      referrerpolicy="strict-origin-when-cross-origin"
+      style="border: none; width: 100%; max-width: 500px; height: 300px; color-scheme: light dark;"></iframe>
+    <script defer src="https://side.misskey.productions/embed.js"></script>
+    <Button href="https://side.misskey.productions/@Pgathering315" class="mt-4">
+      もっと見る
+    </Button>
+  </section>
   <div class="prose prose-h2:mt-20 prose-h3:mt-15 mt-20">
     <h2 id="about">イベントについて</h2>
     <p>
