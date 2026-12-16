@@ -1,4 +1,5 @@
 import alpinejs from '@astrojs/alpinejs'
+import { unified } from '@astrojs/markdown-remark'
 import react from '@astrojs/react'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'astro/config'
@@ -21,7 +22,9 @@ export default defineConfig({
     plugins: [tailwindcss()] as never,
   },
   markdown: {
-    remarkPlugins: [remarkBreaks],
+    processor: unified({
+      remarkPlugins: [remarkBreaks],
+    }),
   },
   integrations: [react(), alpinejs()],
 })
