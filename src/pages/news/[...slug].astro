@@ -30,18 +30,18 @@ const props = {
   <header class="">
     <h1 class="text-2xl font-semibold">{post.title}</h1>
     <time datetime={post.publishedAt} class="mt-4 block text-sm text-gray-700">
-      {
-        dayjs(post.publishedAt)
-          .tz(config.timezone)
-          .format(config.format.datetime)
-      }
+      {dayjs(post.publishedAt)
+        .tz(config.timezone)
+        .format(config.format.datetime)}
     </time>
   </header>
   <article class="prose my-15">
     <div set:html={post.content} />
   </article>
   <footer class="flex flex-wrap justify-center gap-x-2 gap-y-4">
-    <Button href="/news" size="lg">全てのお知らせを見る</Button>
+    <Button href="/news" size="lg">
+      全てのお知らせを見る
+    </Button>
     <Share
       title={`${post.title} - ${config.siteMetadata.name}`}
       url={Astro.url.toString()}>

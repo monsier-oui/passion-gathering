@@ -22,31 +22,29 @@ const paginationVariants = tv({
 const { base, icon } = paginationVariants()
 ---
 
-{
-  page.lastPage > 1 && (
-    <nav class={base()} aria-label="ページネーション">
-      <Button
-        href={page.url.prev}
-        level="secondary"
-        aria-label="前のページへ"
-        aria-disabled={!page.url.prev}>
-        <ChevronLeftIcon className={icon()} />
-      </Button>
-      <span class="">
-        <span class="sr-only">現在のページ</span>
-        {page.currentPage}
-        <span aria-hidden="true"> / </span>
-        <span class="sr-only">総ページ数</span>
-        {page.lastPage}
-      </span>
-      <Button
-        href={page.url.next}
-        level="secondary"
-        class="-col-end-1"
-        aria-disabled={!page.url.next}
-        aria-label="次のページへ">
-        <ChevronRightIcon className={icon()} />
-      </Button>
-    </nav>
-  )
-}
+{page.lastPage > 1 && (
+  <nav class={base()} aria-label="ページネーション">
+    <Button
+      href={page.url.prev}
+      level="secondary"
+      aria-label="前のページへ"
+      aria-disabled={!page.url.prev}>
+      <ChevronLeftIcon className={icon()} />
+    </Button>
+    <span class="">
+      <span class="sr-only">現在のページ</span>
+      {page.currentPage}
+      <span aria-hidden="true"> / </span>
+      <span class="sr-only">総ページ数</span>
+      {page.lastPage}
+    </span>
+    <Button
+      href={page.url.next}
+      level="secondary"
+      class="-col-end-1"
+      aria-disabled={!page.url.next}
+      aria-label="次のページへ">
+      <ChevronRightIcon className={icon()} />
+    </Button>
+  </nav>
+)}

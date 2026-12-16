@@ -18,51 +18,46 @@ const { menu, social } = config
     aria-hidden="true"
     x-bind:data-scroll-lock="isOpen">
     <ul class="grid gap-y-3">
-      {
-        menu.map(({ label, href }, i) => (
-          <li
-            class={twMerge(
-              'max-grail:transition-[translate,visibility] max-grail:transition-discrete max-grail:duration-500',
-              '-translate-x-5 ease-in-out',
-              'group-aria-[hidden]:invisible group-aria-[hidden]:-translate-x-full'
-            )}
-            style={{ 'transition-delay': `${100 + i * 50}ms` }}>
-            {href && (
-              <a
-                href={href}
-                class={twMerge(
-                  'grail:text-lg inline-block bg-linear-to-l to-white px-10 py-2.5',
-                  i % 3 === 0 && '-rotate-3 from-[oklch(0.86_0.07_38.59)]', // フィジカル
-                  i % 3 === 1 && 'rotate-1 from-[oklch(0.9_0.06_221.89)]', // インテリ
-                  i % 3 === 2 && '-rotate-1 from-[oklch(0.97_0.11_106.08)]' // メンタル
-                )}
-                style={{
-                  '--tw-gradient-from-position': 'calc(var(--spacing)*5)',
-                  '--tw-gradient-to-position': 'calc(var(--spacing)*5)',
-                }}>
-                {label}
-              </a>
-            )}
-          </li>
-        ))
-      }
-    </ul>
-    <ul
-      class="mx-4 mt-8 flex flex-wrap gap-2 transition-transform duration-500 ease-in-out group-aria-[hidden]:-translate-x-full">
-      {
-        social.map(({ label, href, src }) => (
-          <li>
-            <a href={href} aria-label={label} class="block aspect-square w-10">
-              <Image
-                src={src}
-                alt=""
-                format={src.format === 'svg' ? 'svg' : 'webp'}
-                class="size-full object-contain"
-              />
+      {menu.map(({ label, href }, i) => (
+        <li
+          class={twMerge(
+            'max-grail:transition-[translate,visibility] max-grail:transition-discrete max-grail:duration-500',
+            '-translate-x-5 ease-in-out',
+            'group-aria-[hidden]:invisible group-aria-[hidden]:-translate-x-full'
+          )}
+          style={{ 'transition-delay': `${100 + i * 50}ms` }}>
+          {href && (
+            <a
+              href={href}
+              class={twMerge(
+                'grail:text-lg inline-block bg-linear-to-l to-white px-10 py-2.5',
+                i % 3 === 0 && '-rotate-3 from-[oklch(0.86_0.07_38.59)]', // フィジカル
+                i % 3 === 1 && 'rotate-1 from-[oklch(0.9_0.06_221.89)]', // インテリ
+                i % 3 === 2 && '-rotate-1 from-[oklch(0.97_0.11_106.08)]' // メンタル
+              )}
+              style={{
+                '--tw-gradient-from-position': 'calc(var(--spacing)*5)',
+                '--tw-gradient-to-position': 'calc(var(--spacing)*5)',
+              }}>
+              {label}
             </a>
-          </li>
-        ))
-      }
+          )}
+        </li>
+      ))}
+    </ul>
+    <ul class="mx-4 mt-8 flex flex-wrap gap-2 transition-transform duration-500 ease-in-out group-aria-[hidden]:-translate-x-full">
+      {social.map(({ label, href, src }) => (
+        <li>
+          <a href={href} aria-label={label} class="block aspect-square w-10">
+            <Image
+              src={src}
+              alt=""
+              format={src.format === 'svg' ? 'svg' : 'webp'}
+              class="size-full object-contain"
+            />
+          </a>
+        </li>
+      ))}
     </ul>
   </nav>
   <button

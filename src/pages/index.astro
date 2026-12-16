@@ -15,29 +15,28 @@ const latestNews = (await getNewsPosts()).slice(0, 3)
 <Layout>
   <Hero slot="first-view" />
 
-  {
-    latestNews.length > 0 && (
-      <section>
-        <h2 class="sr-only">お知らせ</h2>
-        <NewsList posts={latestNews} />
-        <Button href="/news/" class="mt-4">
-          もっと見る
-        </Button>
-      </section>
-    )
-  }
+  {latestNews.length > 0 && (
+    <section>
+      <h2 class="sr-only">お知らせ</h2>
+      <NewsList posts={latestNews} />
+      <Button href="/news/" class="mt-4">
+        もっと見る
+      </Button>
+    </section>
+  )}
   <div class="prose prose-h2:mt-20 prose-h3:mt-15 mt-20">
     <h2 id="about">イベントについて</h2>
     <p>
       P@ssion Gathering は、『アイドルマスター
-      SideM』の二次創作を対象とした非公式Webオンリーイベントです。<br />
+      SideM』の二次創作を対象とした非公式Webオンリーイベントです。
+      <br />
       原作・公式関係者とは一切関係ありません。
     </p>
     <p>
-      本イベントは、Misskeyサーバー「さいどみすきー」の運営メンバーが主催・運営しています。<br
-      />
-      なお、さいどみすきーの利用有無に関わらず、どなたでもご参加いただけます。<br
-      />
+      本イベントは、Misskeyサーバー「さいどみすきー」の運営メンバーが主催・運営しています。
+      <br />
+      なお、さいどみすきーの利用有無に関わらず、どなたでもご参加いただけます。
+      <br />
     </p>
     <div class="mt-4 flex flex-wrap gap-3">
       <Button href="https://docs.side.misskey.productions">
@@ -70,7 +69,8 @@ const latestNews = (await getNewsPosts()).slice(0, 3)
         <del
           cite="https://side.misskey.productions/notes/alz2m5ga6y"
           datetime="2026-05-07T22:12:58+09:00">
-          150サークル<br />
+          150サークル
+          <br />
           ※状況に応じて拡大予定
         </del>
         <br />
@@ -82,7 +82,8 @@ const latestNews = (await getNewsPosts()).slice(0, 3)
       <dd>2026年04月11日 23:00〜2026年06月05日 00:00</dd>
       <dt>会場</dt>
       <dd>
-        <a href={config.entry}>ピクリエ</a><br />
+        <a href={config.entry}>ピクリエ</a>
+        <br />
         ※参加にはピクリエの会員登録が必要です。
       </dd>
     </dl>
@@ -103,7 +104,8 @@ const latestNews = (await getNewsPosts()).slice(0, 3)
     <h3 id="18+">成人向け作品について</h3>
     <div class="prose mt-6">
       <p>
-        R-18、R-18G作品の展示は可能です。<br />
+        R-18、R-18G作品の展示は可能です。
+        <br />
         その場合は、以下の点にご配慮ください。
       </p>
       <ul>
@@ -145,18 +147,16 @@ const latestNews = (await getNewsPosts()).slice(0, 3)
       <Button href="mailto:sidemisskey315@gmail.com">
         メールで問い合わせる
       </Button>
-      {
-        config.social.map(({ label, href, src }) => (
-          <a href={href} class="aspect-square h-auto w-10">
-            <Image
-              src={src}
-              alt={label}
-              format={src.format === 'svg' ? 'svg' : 'webp'}
-              class="size-10 object-contain"
-            />
-          </a>
-        ))
-      }
+      {config.social.map(({ label, href, src }) => (
+        <a href={href} class="aspect-square h-auto w-10">
+          <Image
+            src={src}
+            alt={label}
+            format={src.format === 'svg' ? 'svg' : 'webp'}
+            class="size-10 object-contain"
+          />
+        </a>
+      ))}
     </div>
   </div>
 </Layout>

@@ -20,7 +20,9 @@ import images from '@/libs/sds'
     </p>
 
     <h2>ロゴデザイン</h2>
-    <p><a href="https://side.misskey.productions/@42239">42239</a>さん</p>
+    <p>
+      <a href="https://side.misskey.productions/@42239">42239</a>さん
+    </p>
     <Lightbox image={logo} alt="ロゴ" group="logo" />
 
     <h2>キービジュアルイラスト</h2>
@@ -30,16 +32,15 @@ import images from '@/libs/sds'
     <Lightbox image={hero} alt="キービジュアルイラスト" group="hero" />
 
     <h2>ミニキャライラスト</h2>
-    <p><a href="https://side.misskey.productions/@miyase387">みやせ</a>さん</p>
-    <ul
-      class="not-prose grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-4">
-      {
-        images.map((image) => (
-          <li>
-            <Lightbox image={image} group="sd" />
-          </li>
-        ))
-      }
+    <p>
+      <a href="https://side.misskey.productions/@miyase387">みやせ</a>さん
+    </p>
+    <ul class="grid list-none grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-4">
+      {images.map((image) => (
+        <li>
+          <Lightbox image={image} group="sd" />
+        </li>
+      ))}
     </ul>
 
     <h2>ピクリエマップ装飾</h2>
