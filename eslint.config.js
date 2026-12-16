@@ -1,67 +1,75 @@
-import js from '@eslint/js'
+import eslint from '@eslint/js'
 import { defineConfig } from 'eslint/config'
-import configGitignore from 'eslint-config-flat-gitignore'
 import configPrettier from 'eslint-config-prettier'
+import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
 import pluginAstro from 'eslint-plugin-astro'
-import pluginImport from 'eslint-plugin-import'
-import pluginReact from 'eslint-plugin-react'
+import { createNodeResolver, importX } from 'eslint-plugin-import-x'
+import jsxA11y from 'eslint-plugin-jsx-a11y'
 import globals from 'globals'
 import tseslint from 'typescript-eslint'
 
-export default defineConfig([
-  // .gitignoreを参照
-  configGitignore(),
-  // JavaScript, TypeScript
-  {
-    files: ['**/*.{js,ts,jsx,tsx}'],
-    plugins: { js },
-    extends: ['js/recommended'],
-  },
-  // TypeScript
+export default defineConfig(
+  { ignores: ['**/dist/*', '**/*.d.ts'] },
+  eslint.configs.recommended,
   tseslint.configs.recommended,
-  // React
+  pluginAstro.configs.recommended,
+  importX.flatConfigs.recommended,
+  importX.flatConfigs.typescript,
+  configPrettier,
   {
-    files: ['**/*.{jsx,tsx}'],
-    ...pluginReact.configs.flat.recommended,
-    ...pluginReact.configs.flat['jsx-runtime'],
+    files: ['**/*.{js,jsx,ts,tsx,astro}'],
     languageOptions: {
-      ...pluginReact.configs.flat.recommended.languageOptions,
-      globals: {
-        ...globals.serviceworker,
-        ...globals.browser,
+      parserOptions: {
+        ecmaVersion: 'latest',
+        sourceType: 'module',
+        ecmaFeatures: {
+          jsx: true,
+        },
       },
-    },
-  },
-  // Astro
-  ...pluginAstro.configs.recommended,
-  ...pluginAstro.configs['jsx-a11y-recommended'],
-  // Common
-  {
-    languageOptions: {
       globals: {
         ...globals.browser,
         ...globals.node,
       },
     },
     plugins: {
-      import: pluginImport,
+      'jsx-a11y': jsxA11y,
     },
     settings: {
-      'import/resolver': {
-        typescript: {},
-      },
-      'import/core-modules': ['astro:assets', 'astro:transitions'],
+      'import-x/resolver-next': [
+        createTypeScriptImportResolver(),
+        createNodeResolver(),
+      ],
+      'import-x/core-modules': [
+        'astro:assets',
+        'astro:components',
+        'astro:content',
+        'astro:transitions',
+      ],
     },
     rules: {
-      'import/order': [
+      'import-x/order': [
         'warn',
         {
           'newlines-between': 'always',
           alphabetize: { order: 'asc', caseInsensitive: true },
         },
       ],
+      'import-x/no-named-as-default-member': 'off',
     },
   },
-  // Prettier
-  configPrettier,
-])
+  {
+    files: ['**/*.{ts,tsx}'],
+    languageOptions: {
+      parser: tseslint.parser,
+      parserOptions: {
+        project: ['tsconfig.json'],
+      },
+    },
+  },
+  {
+    files: ['**/*.d.ts'],
+    rules: {
+      '@typescript-eslint/triple-slash-reference': 'off',
+    },
+  }
+)
