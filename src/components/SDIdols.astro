@@ -1,0 +1,55 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { twMerge } from 'tailwind-merge';
+
+export type Props = HTMLAttributes<'div'>;
+
+const { class: className } = Astro.props;
+---
+
+<div
+  id="sd-random"
+  class={twMerge('@container flex justify-start overflow-clip', className)}>
+  {Array.from({ length: 3 }).map((_, i) => (
+    <div class="aspect-square h-auto w-[clamp(150px,40cqi,250px)]">
+      <div
+        class="animate-pitter-patter"
+        style={{ animationDelay: `${i * 100}ms` }}>
+        <img
+          alt=""
+          width={550}
+          height={550}
+          class="animate-swaying"
+          style={{ animationDelay: `${(i % 3) * 100}ms` }}
+        />
+      </div>
+    </div>
+  ))}
+</div>
+
+<script>
+  async function showRandomSdImages() {
+    const res = await fetch('/sd-images.json');
+    if (!res.ok) return;
+
+    const urls = (await res.json()) as string[];
+    const count = Math.min(3, urls.length);
+    if (count === 0) {
+      document
+        .getElementById('sd-random')
+        ?.style.setProperty('display', 'none');
+      return;
+    }
+    const shuffled = [...urls].sort(() => Math.random() - 0.5);
+    const picked = shuffled.slice(0, count);
+    document.querySelectorAll('#sd-random img').forEach((el, i) => {
+      if (el instanceof HTMLImageElement) {
+        if (picked[i]) {
+          el.src = picked[i];
+          el.alt = '';
+        }
+      }
+    });
+  }
+  showRandomSdImages();
+</script>
