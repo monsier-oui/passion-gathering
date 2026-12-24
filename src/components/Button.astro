@@ -1,10 +1,10 @@
 ---
-import type { HTMLAttributes } from 'astro/types'
-import { twMerge } from 'tailwind-merge'
-import { tv } from 'tailwind-variants'
-import type { VariantProps } from 'tailwind-variants'
+import type { HTMLAttributes } from 'astro/types';
+import { twMerge } from 'tailwind-merge';
+import { tv } from 'tailwind-variants';
+import type { VariantProps } from 'tailwind-variants';
 
-export const buttonVariants = tv({
+const buttonVariants = tv({
   base: 'inline-flex max-w-full cursor-pointer items-center justify-center gap-x-2 rounded-full border border-transparent no-underline aria-disabled:pointer-events-none',
   variants: {
     level: {
@@ -22,11 +22,11 @@ export const buttonVariants = tv({
     level: 'primary',
     size: 'md',
   },
-})
+});
 
-export type Props = VariantProps<typeof buttonVariants> & HTMLAttributes<'a'>
+export type Props = VariantProps<typeof buttonVariants> & HTMLAttributes<'a'>;
 
-const { level, size, class: className, ...props } = Astro.props
+const { level, size, class: className, ...props } = Astro.props;
 ---
 
 <a class={twMerge(buttonVariants({ level, size }), className)} {...props}>
