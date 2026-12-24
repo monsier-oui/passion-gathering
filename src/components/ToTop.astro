@@ -1,11 +1,11 @@
 ---
-import { Image } from 'astro:assets'
+import { Image } from 'astro:assets';
 
-import { twMerge } from 'tailwind-merge'
+import { twMerge } from 'tailwind-merge';
 
-import yamamura from '@/images/sd/50-ken.png'
+import yamamura from '@/images/sd/50-ken.png';
 
-const { class: className } = Astro.props
+const { class: className } = Astro.props;
 ---
 
 <a
@@ -28,23 +28,23 @@ const { class: className } = Astro.props
 
 <script>
   document.addEventListener('DOMContentLoaded', () => {
-    const toTop = document.getElementById('to-top')
-    if (!toTop) return
+    const toTop = document.getElementById('to-top');
+    if (!toTop) return;
 
-    const trigger = document.querySelector('.js-trigger-totop')
+    const trigger = document.querySelector('.js-trigger-totop');
     if (!trigger) {
-      toTop.style.setProperty('--x', '0')
+      toTop.style.setProperty('--x', '0');
 
-      return
+      return;
     }
 
     const io = new IntersectionObserver((entries) => {
       if (!entries[0].isIntersecting) {
-        toTop.style.setProperty('--x', '0')
+        toTop.style.setProperty('--x', '0');
       } else {
-        toTop.style.setProperty('--x', '100%')
+        toTop.style.setProperty('--x', '100%');
       }
-    })
-    io.observe(trigger)
-  })
+    });
+    io.observe(trigger);
+  });
 </script>

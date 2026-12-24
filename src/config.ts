@@ -1,5 +1,5 @@
-import sidemisskeyIcon from '@/images/icon-sidemisskey.png'
-import xIcon from '@/images/icon-x.svg'
+import sidemisskeyIcon from '@/images/icon-sidemisskey.png';
+import xIcon from '@/images/icon-x.svg';
 
 export const config = {
   siteMetadata: {
@@ -48,4 +48,4 @@ export const config = {
     datetime: 'YYYY/MM/DD HH:mm',
   },
   timezone: 'Asia/Tokyo',
-}
+};

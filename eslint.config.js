@@ -1,12 +1,12 @@
-import eslint from '@eslint/js'
-import { defineConfig } from 'eslint/config'
-import configPrettier from 'eslint-config-prettier'
-import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
-import pluginAstro from 'eslint-plugin-astro'
-import { createNodeResolver, importX } from 'eslint-plugin-import-x'
-import jsxA11y from 'eslint-plugin-jsx-a11y'
-import globals from 'globals'
-import tseslint from 'typescript-eslint'
+import eslint from '@eslint/js';
+import { defineConfig } from 'eslint/config';
+import configPrettier from 'eslint-config-prettier';
+import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript';
+import pluginAstro from 'eslint-plugin-astro';
+import { createNodeResolver, importX } from 'eslint-plugin-import-x';
+import jsxA11y from 'eslint-plugin-jsx-a11y';
+import globals from 'globals';
+import tseslint from 'typescript-eslint';
 
 export default defineConfig(
   { ignores: ['**/dist/*', '**/*.d.ts'] },
@@ -72,4 +72,4 @@ export default defineConfig(
       '@typescript-eslint/triple-slash-reference': 'off',
     },
   }
-)
+);

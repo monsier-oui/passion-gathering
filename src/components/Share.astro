@@ -1,20 +1,20 @@
 ---
-import { Image } from 'astro:assets'
+import { Image } from 'astro:assets';
 
-import { twMerge } from 'tailwind-merge'
+import { twMerge } from 'tailwind-merge';
 
-import blueskyIcon from '@/images/icon-bluesky.svg'
-import mastodonIcon from '@/images/icon-mastodon.svg'
-import misskeyIcon from '@/images/icon-misskey.png'
-import xIcon from '@/images/icon-x.svg'
+import blueskyIcon from '@/images/icon-bluesky.svg';
+import mastodonIcon from '@/images/icon-mastodon.svg';
+import misskeyIcon from '@/images/icon-misskey.png';
+import xIcon from '@/images/icon-x.svg';
 
 interface Props {
-  title: string
-  url: string
-  class?: string
+  title: string;
+  url: string;
+  class?: string;
 }
 
-const { title, url, class: className } = Astro.props
+const { title, url, class: className } = Astro.props;
 ---
 
 <div class="flex flex-wrap items-center justify-center gap-x-3">

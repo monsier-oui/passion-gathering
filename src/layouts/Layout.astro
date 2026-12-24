@@ -1,39 +1,39 @@
 ---
-import '@/styles/main.css'
-import { Image } from 'astro:assets'
+import '@/styles/main.css';
+import { Image } from 'astro:assets';
 
-import type { ComponentProps } from 'astro/types'
-import { SEO } from 'astro-seo'
+import type { ComponentProps } from 'astro/types';
+import { SEO } from 'astro-seo';
 
-import Footer from '@/components/Footer.astro'
-import Nav from '@/components/Nav.astro'
-import ToTop from '@/components/ToTop.astro'
-import { config } from '@/config'
-import logo from '@/images/logo.svg'
+import Footer from '@/components/Footer.astro';
+import Nav from '@/components/Nav.astro';
+import ToTop from '@/components/ToTop.astro';
+import { config } from '@/config';
+import logo from '@/images/logo.svg';
 
-type SEOProps = ComponentProps<typeof SEO>
-type OpenGraphProps = NonNullable<SEOProps['openGraph']>
+type SEOProps = ComponentProps<typeof SEO>;
+type OpenGraphProps = NonNullable<SEOProps['openGraph']>;
 export type Props = Omit<SEOProps, 'openGraph'> & {
   openGraph?: Partial<Omit<OpenGraphProps, 'basic'>> & {
-    basic?: Partial<OpenGraphProps['basic']>
-  }
-}
+    basic?: Partial<OpenGraphProps['basic']>;
+  };
+};
 
 const {
   title = '',
   description = config.siteMetadata.description,
   ...props
-} = Astro.props
-const { pathname } = Astro.url
-const LogoElement = pathname === '/' ? 'h1' : 'span'
+} = Astro.props;
+const { pathname } = Astro.url;
+const LogoElement = pathname === '/' ? 'h1' : 'span';
 
-const siteOrigin = Astro.site?.origin ?? ''
+const siteOrigin = Astro.site?.origin ?? '';
 const defaultOGPBasic: OpenGraphProps['basic'] = {
   title: title || config.siteMetadata.name,
   type: 'website',
   image: `${siteOrigin}/ogp.png`,
   url: siteOrigin + pathname,
-}
+};
 const seoProps: SEOProps = {
   ...props,
   title: title || undefined,
@@ -60,7 +60,7 @@ const seoProps: SEOProps = {
     image: `${siteOrigin}/ogp-lg.png`,
     ...props.twitter,
   },
-}
+};
 ---
 
 <!doctype html>
@@ -102,63 +102,63 @@ const seoProps: SEOProps = {
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     // ページ内リンクのスムーススクロール
-    const anchorLinks = document.querySelectorAll('a[href*="#"]')
+    const anchorLinks = document.querySelectorAll('a[href*="#"]');
     for (const element of Array.from(anchorLinks)) {
       element.addEventListener('click', (event) => {
-        handleClick(event)
-      })
+        handleClick(event);
+      });
     }
-  })
+  });
 
   const scrollToTarget = (element: HTMLElement) => {
     const isPrefersReduced = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
-    ).matches
-    const behavior = isPrefersReduced ? 'instant' : 'smooth'
+    ).matches;
+    const behavior = isPrefersReduced ? 'instant' : 'smooth';
 
-    element.scrollIntoView({ behavior })
-  }
+    element.scrollIntoView({ behavior });
+  };
 
   const focusTarget = (element: HTMLElement) => {
-    element.focus({ preventScroll: true })
+    element.focus({ preventScroll: true });
     if (document.activeElement !== element) {
-      element.setAttribute('tabindex', '-1')
-      element.focus({ preventScroll: true })
+      element.setAttribute('tabindex', '-1');
+      element.focus({ preventScroll: true });
     }
-  }
+  };
 
   const handleClick = (event: Event) => {
-    if (!(event instanceof MouseEvent) || event.button !== 0) return
+    if (!(event instanceof MouseEvent) || event.button !== 0) return;
 
-    const clickTarget = event.target
-    if (!(clickTarget instanceof Element)) return
+    const clickTarget = event.target;
+    if (!(clickTarget instanceof Element)) return;
 
-    const currentLink = clickTarget.closest<HTMLAnchorElement>('a[href*="#"]')
-    if (!currentLink) return
+    const currentLink = clickTarget.closest<HTMLAnchorElement>('a[href*="#"]');
+    if (!currentLink) return;
 
-    const hash = currentLink.hash
+    const hash = currentLink.hash;
     if (
       !hash ||
       currentLink.getAttribute('role') === 'tab' ||
       currentLink.getAttribute('role') === 'button' ||
       currentLink.getAttribute('data-smooth-scroll') === 'disabled'
     ) {
-      return
+      return;
     }
 
-    const targetId = decodeURIComponent(hash.slice(1))
+    const targetId = decodeURIComponent(hash.slice(1));
     const targetElement =
       (document.getElementById(targetId) as HTMLElement | null) ||
-      ((hash === '#top' && document.body) as HTMLElement | false)
+      ((hash === '#top' && document.body) as HTMLElement | false);
     if (targetElement instanceof HTMLElement) {
-      event.preventDefault()
+      event.preventDefault();
 
-      scrollToTarget(targetElement)
-      focusTarget(targetElement)
+      scrollToTarget(targetElement);
+      focusTarget(targetElement);
 
       if (!(hash === '#top')) {
-        history.pushState({}, '', hash)
+        history.pushState({}, '', hash);
       }
     }
-  }
+  };
 </script>

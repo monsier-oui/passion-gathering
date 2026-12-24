@@ -1,11 +1,11 @@
 ---
-import { Image } from 'astro:assets'
+import { Image } from 'astro:assets';
 
-import { twMerge } from 'tailwind-merge'
+import { twMerge } from 'tailwind-merge';
 
-import CTA from '@/components/CTA.astro'
-import hero from '@/images/hero.jpg'
-import logo from '@/images/logo.svg'
+import CTA from '@/components/CTA.astro';
+import hero from '@/images/hero.jpg';
+import logo from '@/images/logo.svg';
 ---
 
 <div class="js-trigger-totop relative mx-auto place-content-center overflow-clip">
@@ -61,25 +61,27 @@ import logo from '@/images/logo.svg'
 
 <script>
   async function showRandomSdImages() {
-    const res = await fetch('/sd-images.json')
-    if (!res.ok) return
+    const res = await fetch('/sd-images.json');
+    if (!res.ok) return;
 
-    const urls = (await res.json()) as string[]
-    const count = Math.min(3, urls.length)
+    const urls = (await res.json()) as string[];
+    const count = Math.min(3, urls.length);
     if (count === 0) {
-      document.getElementById('sd-random')?.style.setProperty('display', 'none')
-      return
+      document
+        .getElementById('sd-random')
+        ?.style.setProperty('display', 'none');
+      return;
     }
-    const shuffled = [...urls].sort(() => Math.random() - 0.5)
-    const picked = shuffled.slice(0, count)
+    const shuffled = [...urls].sort(() => Math.random() - 0.5);
+    const picked = shuffled.slice(0, count);
     document.querySelectorAll('#sd-random img').forEach((el, i) => {
       if (el instanceof HTMLImageElement) {
         if (picked[i]) {
-          el.src = picked[i]
-          el.alt = ''
+          el.src = picked[i];
+          el.alt = '';
         }
       }
-    })
+    });
   }
-  showRandomSdImages()
+  showRandomSdImages();
 </script>

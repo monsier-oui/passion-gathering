@@ -1,12 +1,12 @@
 ---
-import { Image } from 'astro:assets'
+import { Image } from 'astro:assets';
 
-import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/solid'
-import { twMerge } from 'tailwind-merge'
+import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/solid';
+import { twMerge } from 'tailwind-merge';
 
-import { config } from '@/config'
+import { config } from '@/config';
 
-const { menu, social } = config
+const { menu, social } = config;
 ---
 
 <div x-data="nav()">
@@ -77,28 +77,28 @@ const { menu, social } = config
     return {
       isOpen: false,
       init() {
-        const root = document.documentElement
+        const root = document.documentElement;
         const breakpoint = getComputedStyle(root)
           .getPropertyValue('--breakpoint-grail')
-          .trim()
-        const mediaQuery = window.matchMedia(`(min-width: ${breakpoint})`)
+          .trim();
+        const mediaQuery = window.matchMedia(`(min-width: ${breakpoint})`);
         const setMenuVisibility = (mediaQuery) => {
-          this.isOpen = mediaQuery.matches
-        }
-        mediaQuery.addEventListener('change', setMenuVisibility)
-        setMenuVisibility(mediaQuery)
+          this.isOpen = mediaQuery.matches;
+        };
+        mediaQuery.addEventListener('change', setMenuVisibility);
+        setMenuVisibility(mediaQuery);
 
         if (!mediaQuery.matches) {
           this.$nextTick(() => {
-            const anchors = document.querySelectorAll('#nav-menu a')
+            const anchors = document.querySelectorAll('#nav-menu a');
             for (const anchor of anchors) {
               anchor.addEventListener('click', () => {
-                this.isOpen = false
-              })
+                this.isOpen = false;
+              });
             }
-          })
+          });
         }
       },
-    }
-  }
+    };
+  };
 </script>

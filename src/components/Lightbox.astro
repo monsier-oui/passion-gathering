@@ -1,20 +1,20 @@
 ---
-import { Image, getImage } from 'astro:assets'
+import { Image, getImage } from 'astro:assets';
 
-import { type ImageMetadata } from 'astro'
+import { type ImageMetadata } from 'astro';
 
 export interface Props {
-  image: ImageMetadata
-  alt?: string
-  group?: string
+  image: ImageMetadata;
+  alt?: string;
+  group?: string;
 }
 
-const { image, alt, group } = Astro.props
-let href = image.src
+const { image, alt, group } = Astro.props;
+let href = image.src;
 if (image.format !== 'svg') {
-  const orig = await getImage({ src: image, format: 'webp' })
+  const orig = await getImage({ src: image, format: 'webp' });
   if (orig) {
-    href = orig.src
+    href = orig.src;
   }
 }
 ---
@@ -28,29 +28,29 @@ if (image.format !== 'svg') {
 </a>
 
 <script>
-  import { LuminousGallery } from 'luminous-lightbox'
+  import { LuminousGallery } from 'luminous-lightbox';
 
-  const galleries: Record<string, HTMLElement[]> = {}
+  const galleries: Record<string, HTMLElement[]> = {};
   document
     .querySelectorAll<HTMLElement>('[data-lightbox]')
     .forEach((element) => {
-      const group = element.dataset.lightbox
-      if (!group) return
+      const group = element.dataset.lightbox;
+      if (!group) return;
 
       if (group in galleries) {
-        galleries[group].push(element)
+        galleries[group].push(element);
       } else {
-        galleries[group] = [element]
+        galleries[group] = [element];
       }
-    })
+    });
 
   const scrollCenter = (element: HTMLElement) => {
     element.scrollIntoView({
       behavior: 'instant',
       block: 'center',
       inline: 'center',
-    })
-  }
+    });
+  };
 
   Object.values(galleries).forEach((elements) => {
     new LuminousGallery(
@@ -60,20 +60,20 @@ if (image.format !== 'svg') {
         onOpen: () => {
           const img = document.querySelector<HTMLImageElement>(
             '.lum-lightbox.lum-open .lum-img'
-          )
-          if (!img) return
+          );
+          if (!img) return;
 
           if (img.complete) {
-            scrollCenter(img)
+            scrollCenter(img);
           } else {
             img.addEventListener('load', () => scrollCenter(img), {
               once: true,
-            })
+            });
           }
         },
       }
-    )
-  })
+    );
+  });
 </script>
 
 <style is:global>
